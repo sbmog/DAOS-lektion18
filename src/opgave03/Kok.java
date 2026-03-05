@@ -1,4 +1,4 @@
-package opgave01;
+package opgave03;
 
 public class Kok extends Thread {
     private Fælles fælles;
@@ -9,18 +9,15 @@ public class Kok extends Thread {
 
     @Override
     public void run() {
-        for (int index = 0; index < 10; index++) {
-            if (fælles.kokTæller < fælles.tjenerTæller) {
-                fælles.kokTæller++;
-                System.out.println("Kokken laver bestilling #" + fælles.kokTæller);
-            }else {
-                System.out.println("Kokken venter på bestilling...");
+        try {
+            for (int index = 0; index < 10; index++) {
+                fælles.laverBestilling();
             }
-            try {
-                Thread.sleep(1200);
-            } catch (InterruptedException e) {
-                throw new RuntimeException(e);
-            }
+            Thread.sleep(800);
+        } catch (
+                InterruptedException e) {
+            throw new RuntimeException(e);
         }
     }
 }
+

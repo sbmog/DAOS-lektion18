@@ -1,4 +1,4 @@
-package nyopgave02;
+package opgave02;
 
 public class Tjener extends Thread {
     private Fælles fælles;
@@ -13,10 +13,7 @@ public class Tjener extends Thread {
     public void run() {
         try {
             for (int index = 0; index < 5; index++) {
-                fælles.kokSemaphore.acquire();
-                fælles.tjenerTæller++;
-                System.out.println("Tjener " + id + " tager imod bestilling #" + fælles.tjenerTæller);
-                fælles.tjenerSemaphore.release();
+                fælles.modtagerBestilling(id);
                 Thread.sleep(500);
             }
         } catch (InterruptedException e) {

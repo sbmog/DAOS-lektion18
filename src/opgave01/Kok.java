@@ -1,4 +1,4 @@
-package ny;
+package opgave01;
 
 public class Kok extends Thread {
     private Fælles fælles;
@@ -10,9 +10,9 @@ public class Kok extends Thread {
     @Override
     public void run() {
         for (int index = 0; index < 10; index++) {
-            if (fælles.kokTæller < fælles.tjenerTæller) {
-                fælles.kokTæller++;
-                System.out.println("Kokken laver bestilling #" + fælles.kokTæller);
+            if (fælles.getKokTæller() <= fælles.getTjenerTæller()) {
+                fælles.laverBestilling();
+                System.out.println("Kokken laver bestilling #" + fælles.getKokTæller());
             }else {
                 System.out.println("Kokken venter på bestilling...");
             }

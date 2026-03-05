@@ -1,4 +1,4 @@
-package opgave03;
+package opgave04;
 
 public class Tjener extends Thread {
     private Fælles fælles;
@@ -13,13 +13,9 @@ public class Tjener extends Thread {
     public void run() {
         try {
             for (int index = 0; index < 5; index++) {
-                synchronized (fælles) {
-                    fælles.tjenerTæller++;
-                    System.out.println("Tjener " + id + " tager imod bestilling #" + fælles.tjenerTæller);
-                    fælles.notify();
-                }
-                Thread.sleep(500);
+                fælles.modtagerBestilling(id);
             }
+            Thread.sleep(500);
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }

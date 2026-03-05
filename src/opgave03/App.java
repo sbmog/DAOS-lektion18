@@ -1,4 +1,4 @@
-package opgave01;
+package opgave03;
 
 public class App {
     public static void main(String[] args) {

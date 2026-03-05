@@ -1,6 +1,6 @@
-package opgave01;
+package opgave03;
 
-public class Tjener extends Thread{
+public class Tjener extends Thread {
     private Fælles fælles;
     private int id;
 
@@ -10,13 +10,12 @@ public class Tjener extends Thread{
     }
 
     @Override
-    public void run(){
-        for (int index = 0; index < 5; index++) {
-            fælles.tjenerTæller++;
-            System.out.println("Tjener " + id + " tager imod bestilling #" + fælles.tjenerTæller);
-        }
+    public void run() {
         try {
-            Thread.sleep(1000);
+            for (int index = 0; index < 5; index++) {
+                fælles.modtagerBestilling(id);
+                Thread.sleep(500);
+            }
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }

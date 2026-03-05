@@ -1,9 +1,22 @@
-package ny;
+package opgave01;
 
 public class Fælles {
-    public int tjenerTæller = 0;
-    public int kokTæller = 0;
+    private int tjenerTæller = 0;
+    private int kokTæller = 0;
 
+    public void modtagerBestilling(){
+        tjenerTæller++;
+    }
 
+    public void laverBestilling(){
+        kokTæller++;
+    }
 
+    public int getKokTæller() {
+        return kokTæller;
+    }
+
+    public int getTjenerTæller(){
+        return tjenerTæller;
+    }
 }
